@@ -370,7 +370,8 @@ Verify what you pulled:
 ```sh
 cosign verify \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity-regexp 'github.com/vdementev/' \
+  --certificate-identity-regexp '^https://github\.com/vdementev/docker-workflows/\.github/workflows/build-image\.yml@' \
+  --certificate-github-workflow-repository vdementev/angie-docker \
   dementev/angie:latest
 ```
 
