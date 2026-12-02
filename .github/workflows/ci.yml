@@ -49,5 +49,5 @@ jobs:
     uses: vdementev/docker-workflows/.github/workflows/sync-description.yml@v1
     with:
       image: angie
-      short-description: "Debian-slim Angie reverse-proxy: brotli + cache-purge + zstd, latency-tuned, Docker-socket group integration."
+      short-description: "Debian-slim Angie reverse proxy: brotli + cache-purge + zstd, latency-tuned, Docker-socket aware."
     secrets: inherit
