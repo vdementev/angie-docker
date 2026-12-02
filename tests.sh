@@ -183,8 +183,9 @@ docker rm -f "$CONTAINER" >/dev/null 2>&1 || true
 docker run -d --name "$CONTAINER" -p 127.0.0.1::80 "$IMAGE" >/dev/null
 plain="http://$(docker port "$CONTAINER" 80/tcp | head -1)"
 catch_all_rc() { local rc=0; curl -s -o /dev/null --max-time 5 -H 'Host: scanner.invalid' "$plain" || rc=$?; echo "$rc"; }
-for _ in $(seq 1 30); do [ "$(catch_all_rc)" = 52 ] && break; sleep 1; done
-check_eq "an unmatched Host gets a closed connection, not the welcome page (curl 52)" 52 "$(catch_all_rc)"
+# 444 + reset_timedout_connection sends a RST (curl 56); docker-proxy turns it into an empty close (curl 52).
+for _ in $(seq 1 30); do case "$(catch_all_rc)" in 52|56) break;; esac; sleep 1; done
+check_match "an unmatched Host gets a dropped connection, not the welcome page (curl 52/56)" '^(52|56)$' "$(catch_all_rc)"
 docker rm -f "$CONTAINER" >/dev/null
 
 start
