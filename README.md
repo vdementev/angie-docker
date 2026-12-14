@@ -324,7 +324,7 @@ workflow in [`vdementev/docker-workflows`](https://github.com/vdementev/docker-w
 
 `main` is branch-protected: everything goes through a PR with the build
 check green. A weekly cron republishes to pick up package-level updates,
-and Renovate auto-merges base-image digest/patch bumps once CI is green.
+and base images and pins are checked and updated by hand in maintenance passes.
 
 ## Versioning
 
