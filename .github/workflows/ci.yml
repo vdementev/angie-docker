@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   build:
-    uses: vdementev/docker-workflows/.github/workflows/build-image.yml@v1
+    uses: vdementev/docker-workflows/.github/workflows/build-image.yml@ci/skip-docs-only
     permissions:
       contents: read
       id-token: write
@@ -51,3 +51,10 @@ jobs:
       image: angie
       short-description: "Debian-slim Angie reverse proxy: brotli + cache-purge + zstd, latency-tuned, Docker-socket aware."
     secrets: inherit
+
+  probe:
+    if: always()
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "build result = ${{ needs.build.result }}"
