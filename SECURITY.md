@@ -1,10 +1,15 @@
 # Security policy
 
+**This image is deprecated and receives no further fixes.** Its replacement is
+[`lotuswebagency/angie`](https://github.com/LotusWebAgency/docker-images-angie), and a fix
+for a vulnerability found here ships there, not as a rebuild of these tags. See
+[SUPPORT.md](SUPPORT.md).
+
 ## Reporting a vulnerability
 
 Please report privately rather than opening a public issue.
 
-- [GitHub private vulnerability reporting](https://github.com/vdementev/angie-docker/security/advisories/new) (preferred)
+- [GitHub private vulnerability reporting on the successor](https://github.com/LotusWebAgency/docker-images-angie/security/advisories/new) (preferred)
 - `security@lotuswebagency.com`
 
 Useful in a report: the tag or digest you found it in, the CVE or a
@@ -13,29 +18,19 @@ request is welcome, but send the report first.
 
 ## Response targets
 
-Business days, Asia/Bangkok.
-
-| Stage | Target |
-|---|---|
-| Acknowledgement | 2 business days |
-| Triage and severity call | 5 business days |
-| Published fix — fixable CRITICAL or HIGH | 7 days from triage |
-| Published fix — everything else | the next weekly rebuild |
-
-Fixes ship as a rebuild of the current tags, so `docker pull` is the upgrade
-path. Tag lifecycle and rebuild cadence are described in [SUPPORT.md](SUPPORT.md).
+None for this repository: no fix will be published for `dementev/angie`. Reports
+are handled against the successor's
+[SECURITY.md](https://github.com/LotusWebAgency/docker-images-angie/blob/main/SECURITY.md).
 
 ## What is already automated
 
-Every build — pull request, merge, or the weekly rebuild — runs a Trivy scan and
-fails on any *fixable* CRITICAL or HIGH finding before the image can be
-published, so a known-vulnerable image cannot ship silently. `main` is
-branch-protected: publishing requires a green pull request. Published digests
-carry an SBOM, max-mode SLSA provenance and a keyless Cosign signature, all
+Every build up to the final December 2026 release ran a Trivy scan and
+failed on any *fixable* CRITICAL or HIGH finding before the image could be
+published. `main` is branch-protected. Published digests carry an SBOM, max-mode SLSA provenance and a keyless Cosign signature, all
 produced by the shared pipeline in
 [vdementev/docker-workflows](https://github.com/vdementev/docker-workflows).
 
-Verify what you pulled:
+Verify a digest you already pulled:
 
 ```sh
 cosign verify \

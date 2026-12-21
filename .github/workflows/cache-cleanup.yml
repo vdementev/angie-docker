@@ -8,7 +8,7 @@ on:
         type: boolean
         default: true
   schedule:
-    - cron: "10 0 * * *" # daily, after the UTC scope rotation and away from the Monday rebuild
+    - cron: "10 0 * * *" # daily, after the UTC scope rotation
 
 permissions: {}
 
