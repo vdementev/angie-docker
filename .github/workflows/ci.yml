@@ -5,8 +5,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: "10 3 * * 1" # weekly rebuild: fresh base layers + package updates
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -49,5 +47,5 @@ jobs:
     uses: vdementev/docker-workflows/.github/workflows/sync-description.yml@v1
     with:
       image: angie
-      short-description: "Debian-slim Angie reverse proxy: brotli + cache-purge + zstd, latency-tuned, Docker-socket aware."
+      short-description: "DEPRECATED: use lotuswebagency/angie. Debian-slim Angie proxy: brotli, zstd, Docker discovery."
     secrets: inherit
